@@ -1,0 +1,4 @@
+- [ ] Corrigir produtoModel.js: alterar 'let sql' para 'let query' para evitar sombra da variável
+- [ ] Corrigir produtoController.js: ajustar caminho do require, redefinir variável como produtoController, corrigir export
+- [ ] Corrigir produtoRoutes.js: remover require desnecessário
+- [ ] Corrigir app.js: remover require vazio, ajustar uso das rotas
