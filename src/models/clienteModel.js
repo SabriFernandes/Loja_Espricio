@@ -46,7 +46,7 @@ const clienteModel = {
             await pool.request()
             .input('nomeCliente', sql.VarChar(100), nomeCliente)//reposição que sera pedido ao banco de dados. 
             //input=> adicionar o valor a requisição. 
-            //sql.Varchar é o produto que ela ira amarzenar. (letras)
+            //sql.Varchar é o clientes que ela ira amarzenar. (letras)
             .input ('cpfCliente', sql.Char(14), cpfCliente)
             //sql.Decimal para valores. 
             .query(querySQL)
@@ -61,8 +61,8 @@ const clienteModel = {
 }
 
 //async function teste() {
-    //const produtos = await produtoModel.buscarTodos();
-    //console.log(produtos);
+    //const cliente = await clienteModel.buscarTodosCliente();
+    //console.log(cliente);
 //}
 
 //teste(); 

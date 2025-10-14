@@ -1,8 +1,8 @@
 const { clienteModel } = require("../models/clienteModel");
 
 const clienteController = {
-    //listar todos os produtos 
-    //get / produtos 
+    //listar todos os clientes 
+    //get / clientes 
 
     listarClientes: async (req, res) => {
         try {

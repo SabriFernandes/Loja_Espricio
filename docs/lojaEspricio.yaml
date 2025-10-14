@@ -1,0 +1,136 @@
+type: collection.insomnia.rest/5.0
+name: Loja Espricio
+meta:
+  id: wrk_3d15038b228c45b9b3333c16f3e46ab3
+  created: 1760440421267
+  modified: 1760441627894
+  description: ""
+collection:
+  - name: Produtos
+    meta:
+      id: fld_5fec7bd2ecfc4321b09270de699eb759
+      created: 1760449561809
+      modified: 1760449657442
+      sortKey: -1760449561809
+      description: ""
+    children:
+      - url: http://localhost:8081/produtos
+        name: Listar produtos
+        meta:
+          id: req_72decaae4f5f4b5ead1599b994f1c3e8
+          created: 1760449679690
+          modified: 1760449792061
+          isPrivate: false
+          description: ""
+          sortKey: -1760449679690
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/produtos
+        name: Criar produtos
+        meta:
+          id: req_e0a1db62e2074fdebd5762e734e2eccc
+          created: 1760449706544
+          modified: 1760449783000
+          isPrivate: false
+          description: ""
+          sortKey: -1760449679790
+        method: POST
+        body:
+          mimeType: application/json
+          text: ""
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Clientes
+    meta:
+      id: fld_b674813ac222406793a1f651aafbc1ed
+      created: 1760449567553
+      modified: 1760449567553
+      sortKey: -1760449567553
+      description: ""
+    children:
+      - url: http://localhost:8081/clientes
+        name: Criar clientes
+        meta:
+          id: req_43abef3b888f47c19658a09ea4ea5dfc
+          created: 1760440421296
+          modified: 1760449610370
+          isPrivate: false
+          description: ""
+          sortKey: -1760449595536
+        method: POST
+        body:
+          mimeType: application/json
+          text: |+
+            {
+            	"nomeCliente":"Saara Lima",
+            	"cpfCliente": "221.340.668-57"
+            }
+
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/clientes
+        name: Listar clientes
+        meta:
+          id: req_c6efb4313a294ac690aaf2531f188a26
+          created: 1760449595436
+          modified: 1760449626119
+          isPrivate: false
+          description: ""
+          sortKey: -1760449595436
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_2eaf098eba21e06a2dcf5fb55c27eb16a525250b
+    created: 1760440421279
+    modified: 1760440421279
+environments:
+  name: Base Environment
+  meta:
+    id: env_2eaf098eba21e06a2dcf5fb55c27eb16a525250b
+    created: 1760440421273
+    modified: 1760440421273
+    isPrivate: false
