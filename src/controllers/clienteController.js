@@ -1,4 +1,4 @@
-const {clienteModel} = require("../models/clienteModel");
+const { clienteModel } = require("../models/clienteModel");
 
 const clienteController = {
     //listar todos os produtos 
@@ -6,7 +6,7 @@ const clienteController = {
 
     listarClientes: async (req, res) => {
         try {
-            const clientes = await clienteModel.buscarTodos();
+            const clientes = await clienteModel.buscarTodosClientes();
 
             res.status(200).json(clientes);
 
@@ -16,12 +16,18 @@ const clienteController = {
         }
 
     },
+
     criarCliente: async (req, res) => {
         try {
-            const { nomeCliente, cpfCliente } = req.body //Solicita os dados. 
+            const { nomeCliente, cpfCliente } = req.body; //Solicita os dados. 
 
             if (nomeCliente == undefined || cpfCliente == undefined) {
                 return res.status(400).json({ erro: `Campus obrigatório não prenchido` });
+            }
+            //Para que seja filtrado os cpf, sem aparecer novamente.
+            const clientes = await clienteModel.buscarCPF(cpfCliente);
+            if(clientes.length>0){
+                return res.status(409).json({erro:'CPF já cadastrado'});
             }
 
             await clienteModel.inserirCliente(nomeCliente, cpfCliente);
@@ -33,4 +39,5 @@ const clienteController = {
         }
     }
 }
-module.exports = { clienteController};
+
+module.exports = {clienteController};

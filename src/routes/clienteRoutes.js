@@ -9,6 +9,6 @@ router.get("/clientes", clienteController.listarClientes); //router ajuda no rot
 
 //POST/clientes -> Cria um novo cliente; 
 
-router.post("/clientes", clienteController.criarClientes)
+router.post("/clientes", clienteController.criarCliente);
 
 module.exports = {clienteRoutes: router};

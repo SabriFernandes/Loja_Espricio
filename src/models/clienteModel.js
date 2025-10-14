@@ -1,11 +1,11 @@
 const { sql, getConnection } = require("../config/db"); //.. para entrar em outra pasta para acessar db.
 
 const clienteModel = {
-    buscarTodos: async () => {
+    buscarTodosClientes: async () => {
         try {
             const pool = await getConnection(); //Cria conexão com o BD
 
-            let sql = 'SELECT * FROM clientes';
+            let sql = 'SELECT * FROM Clientes';
 
             const result = await pool.request().query(sql);
 
@@ -15,6 +15,26 @@ const clienteModel = {
             console.error('Erro ao buscar o cliente', error);
             throw error;//Passa o erro para o controller tratar.
         }
+    },
+
+    buscarCPF: async (cpfCliente) => {
+        try{
+             const pool = await getConnection(); 
+
+        let querySQL = "SELECT * FROM clientes WHERE cpfCliente = @cpfCliente"
+
+        const result = await pool.request()
+        .input('cpfCliente', sql.Char(14), cpfCliente)
+        .query(querySQL);
+        
+        return result.recordset; 
+
+        } catch (error){
+            console.error('Error ao buscar o CPF do cliente',error);
+            throw  error;
+            
+        }
+       
     },
 
     inserirCliente: async ( nomeCliente, cpfCliente) => {
@@ -33,7 +53,7 @@ const clienteModel = {
 
 
         } catch (error) {
-             console.error('Erro ao inserir produtos', error);
+             console.error('Erro ao inserir clientes:', error);
              throw error; // O controlador controla o erro.
         }
 
