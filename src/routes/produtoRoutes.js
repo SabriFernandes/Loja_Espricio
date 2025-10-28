@@ -11,4 +11,9 @@ router.get("/produtos", produtoController.listarProdutos); //router ajuda no rot
 
 router.post("/produtos", produtoController.criarProduto)
 
+//PUT / produto/idProduto -> Atualizar um produto
+router.put("/produtos/:idProduto", produtoController.atualizarProduto);
+
+router.delete('/produtos/:idProduto', produtoController.deletarProduto)
+
 module.exports = {produtoRoutes: router};

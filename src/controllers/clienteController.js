@@ -1,3 +1,4 @@
+const { Result } = require("tedious/lib/token/helpers");
 const { clienteModel } = require("../models/clienteModel");
 
 const clienteController = {
@@ -6,9 +7,21 @@ const clienteController = {
 
     listarClientes: async (req, res) => {
         try {
-            const clientes = await clienteModel.buscarTodosClientes();
+           // const clientes = await clienteModel.buscarTodosClientes();
 
-            res.status(200).json(clientes);
+           const{idCliente} = req.query; 
+
+           if (idCliente) {
+            if (idCliente.length !=36) {
+                return res.status(400).json({erro: "id do cliente inválido"});
+
+            }
+            const cliente = await clienteModel.buscarUm(idCliente); 
+            return res.status(200).json(clientes);
+
+           }
+           const clientes = await clienteModel.buscarTodosClientes(); 
+           res.status(200).json(clientes);
 
         } catch (error) {
             console.error(`Não foi encontrado`, error);
@@ -25,8 +38,8 @@ const clienteController = {
                 return res.status(400).json({ erro: `Campus obrigatório não prenchido` });
             }
             //Para que seja filtrado os cpf, sem aparecer novamente.
-            const clientes = await clienteModel.buscarCPF(cpfCliente);
-            if(clientes.length>0){
+            const result = await clienteModel.buscarCPF(cpfCliente);
+            if(result.length>0){
                 return res.status(409).json({erro:'CPF já cadastrado'});
             }
 

@@ -5,7 +5,7 @@ const clienteModel = {
         try {
             const pool = await getConnection(); //Cria conexão com o BD
 
-            let sql = 'SELECT * FROM Clientes';
+            let sql = 'SELECT * FROM Clientes';//SQL ou SQLQUERY não mudam; 
 
             const result = await pool.request().query(sql);
 
@@ -14,6 +14,7 @@ const clienteModel = {
         } catch (error) {
             console.error('Erro ao buscar o cliente', error);
             throw error;//Passa o erro para o controller tratar.
+            //throw = Reverbera(captura) o erro.
         }
     },
 
@@ -36,7 +37,21 @@ const clienteModel = {
         }
        
     },
+    buscarUm: async() => {
+        try {
+            const pool = await getConnection(); 
 
+            let sql = 'SELECT * FROM clientes ';
+
+            const result = await pool .request().query(sql); 
+
+            return result.recordset
+        } catch (error) {
+            console.error('erro ao buscar produtos', error); 
+            throw error;
+        }
+    },
+   
     inserirCliente: async ( nomeCliente, cpfCliente) => {
         try {
             const pool = await getConnection();
@@ -57,7 +72,8 @@ const clienteModel = {
              throw error; // O controlador controla o erro.
         }
 
-    }
+    },
+    
 }
 
 //async function teste() {
