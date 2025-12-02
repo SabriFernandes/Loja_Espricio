@@ -3,7 +3,7 @@ const sql = require("mssql");
 const config = {
     user: 'sa', 
     password: '123456789',
-    server: 'localhost',
+    server: localhost,
     database: 'lojaDB',
     options:{
         encrypt: true,
